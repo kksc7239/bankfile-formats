@@ -1,0 +1,25 @@
+Bacs Standard 18 fixtures
+=========================
+
+Every file in this directory is SYNTHETIC. None is, or is derived from, a file
+produced by a bank, a bureau, or payroll or accounting software. No openly
+licensed real Standard 18 file was found, so there is none here.
+
+The files were written for this project by a small independent script
+(Python, kept outside the repository) directly from the field positions
+recorded in docs/bacs-sources.md. That script shares no code with the
+TypeScript library in src/bacs/, so the fixtures act as a cross-check of
+the positions, but only against the same reading of the same public bank
+guides. They do not show that a bank would accept these files.
+
+All names, sort codes (00-00-xx), account numbers and Service User Numbers
+are invented placeholders.
+
+  full-credit-100-crlf.txt    labels, 5 credits + contra (17), 100-char records, CRLF
+  full-debit-106-lf.txt       labels, 5 Direct Debits over 3 days + 3 contras (99), 106-char records, LF
+  full-credit-100-stream.txt  as the first, with no line terminators at all
+  full-debit-106-stream.txt   as the second, with no line terminators at all
+  headerless-100-crlf.txt     data records and contra only, no labels, CRLF
+  headerless-106-lf.txt       data records and contras only, no labels, LF
+
+Licence: written for this project; same terms as the rest of the repository.

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refuse commits made with an identity this repository must not use.
+# The blocked pattern lives in local git config (guard.blockedEmail), not in the repository.
+blocked=$(git config guard.blockedEmail)
+[ -z "$blocked" ] && exit 0
+email=$(git config user.email)
+if printf '%s' "$email" | grep -qi "$blocked"; then
+  echo "pre-commit: refusing to commit as $email. Set this repository's own identity first." >&2
+  exit 1
+fi

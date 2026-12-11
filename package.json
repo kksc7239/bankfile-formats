@@ -1,0 +1,108 @@
+{
+  "name": "bankfile-formats",
+  "version": "0.1.0",
+  "description": "Parse, validate, generate and export bank payment and statement files: NACHA (ACH), ABA (Cemtex), CPA 005, Bacs Standard 18, SEPA pain.001/pain.008, BAI2, camt.053 and MT940. Zero dependencies; runs in browsers, Web Workers and Node.",
+  "keywords": [
+    "nacha",
+    "ach",
+    "aba",
+    "cemtex",
+    "cpa005",
+    "bacs",
+    "standard18",
+    "sepa",
+    "pain.001",
+    "pain.008",
+    "iso20022",
+    "camt.053",
+    "bai2",
+    "mt940",
+    "validator",
+    "parser"
+  ],
+  "license": "MIT",
+  "homepage": "https://bankfilecheck.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kksc7239/bankfile-formats.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kksc7239/bankfile-formats/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./nacha": {
+      "types": "./dist/nacha/index.d.ts",
+      "default": "./dist/nacha/index.js"
+    },
+    "./aba": {
+      "types": "./dist/aba/index.d.ts",
+      "default": "./dist/aba/index.js"
+    },
+    "./cpa005": {
+      "types": "./dist/cpa005/index.d.ts",
+      "default": "./dist/cpa005/index.js"
+    },
+    "./bacs": {
+      "types": "./dist/bacs/index.d.ts",
+      "default": "./dist/bacs/index.js"
+    },
+    "./sepa": {
+      "types": "./dist/sepa/index.d.ts",
+      "default": "./dist/sepa/index.js"
+    },
+    "./bai2": {
+      "types": "./dist/bai2/index.d.ts",
+      "default": "./dist/bai2/index.js"
+    },
+    "./camt": {
+      "types": "./dist/camt/index.d.ts",
+      "default": "./dist/camt/index.js"
+    },
+    "./mt940": {
+      "types": "./dist/mt940/index.d.ts",
+      "default": "./dist/mt940/index.js"
+    },
+    "./convert": {
+      "types": "./dist/convert/index.d.ts",
+      "default": "./dist/convert/index.js"
+    },
+    "./samples": {
+      "types": "./dist/samples.d.ts",
+      "default": "./dist/samples.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "bankfile": "./dist/cli/bankfile.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "docs",
+    "THIRD-PARTY-NOTICES",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.lib.json && tsc -p tsconfig.json",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,35 @@
+Third-party material in this repository
+=======================================
+
+The library code (src/), its documentation and the synthetic test data are
+original work under the MIT licence in LICENSE. The package has no runtime
+dependencies, and the published npm package (dist/, docs/) contains no
+third-party code or data.
+
+The following third-party files are used as test fixtures only. They are in
+the source repository, not in the npm package.
+
+1. moov-io/ach sample files
+   Location: tests/fixtures/moov/*.ach (28 files)
+   Source:   https://github.com/moov-io/ach, commit
+             a1306397f8651024cee169dfcc2388ad26e4a6ca (test/testdata/ and
+             test/ach-*-read/)
+   Copyright 2018-2020 The Moov Authors.
+   Licence:  Apache License, Version 2.0. The upstream LICENSE and NOTICE
+             files are kept unmodified in tests/fixtures/moov/; see also
+             tests/fixtures/moov/README.md. The files are unmodified.
+
+2. moov-io/cadeft sample file
+   Location: tests/fixtures/cpa005/CO14821.txt
+   Source:   https://github.com/moov-io/cadeft, sample_files/CO14821.txt
+             (commit 718d10186ced50f6e23ac9b092ca632ce3586e18)
+   Copyright The Moov Authors.
+   Licence:  Apache License, Version 2.0. The licence text is in
+             tests/fixtures/cpa005/LICENSE and the provenance in
+             tests/fixtures/cpa005/NOTICE. The file is unmodified.
+
+Synthetic fixtures (original, MIT like the rest of the repository):
+tests/fixtures/bacs/ and tests/fixtures/sepa/; see the NOTICE file in each.
+
+No code was copied from any third-party project. Other projects and public
+documents consulted while writing the library are listed in docs/*-sources.md.

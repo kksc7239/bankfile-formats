@@ -1,0 +1,13 @@
+#!/bin/sh
+# Refuse pushes that do not go through this repository's dedicated SSH host alias,
+# or that carry an identity this repository must not use (guard.blockedEmail in local git config).
+url="$2"
+case "$url" in
+  git@github-side:*) ;;
+  *) echo "pre-push: refusing to push to $url. This repository only pushes via the github-side alias." >&2; exit 1;;
+esac
+blocked=$(git config guard.blockedEmail)
+if [ -n "$blocked" ] && git log --format='%ae %ce' --all | grep -qi "$blocked"; then
+  echo "pre-push: a commit carries a blocked e-mail address. Rewrite it before pushing." >&2
+  exit 1
+fi

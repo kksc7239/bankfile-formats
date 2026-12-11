@@ -1,0 +1,12 @@
+{
+  // The library itself: no Node types and no DOM, so it cannot use either by accident.
+  // TextDecoder comes from the WebWorker lib (also available in browsers and Node).
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "WebWorker"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/cli/**"]
+}
